@@ -10,5 +10,5 @@ def dori_qosh(db, nom, narx, qoldiq, muddat):
 
 
 def qidir(db, matn):
-    sql = f"SELECT nom, narx, qoldiq FROM dori WHERE nom LIKE '%{matn}%'"
-    return db.execute(sql).fetchall()
+    sql = "SELECT nom, narx, qoldiq FROM dori WHERE nom LIKE ?"
+    return db.execute(sql, (f"%{matn}%",)).fetchall()
