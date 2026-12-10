@@ -19,6 +19,8 @@ def sot(db, login, dori_id, miqdor, bugun=None):
     if qator is None:
         raise ValueError("Dori topilmadi")
     narx, qoldiq, muddat = qator
+    if date.fromisoformat(muddat) < (bugun or date.today()):
+        raise ValueError("Dorining yaroqlilik muddati o'tgan")
     if miqdor > qoldiq:
         raise ValueError("Omborda yetarli emas")
     db.execute("UPDATE dori SET qoldiq=qoldiq-? WHERE id=?", (miqdor, dori_id))
