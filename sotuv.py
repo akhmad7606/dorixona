@@ -5,7 +5,7 @@ from datetime import date
 def miqdor_tekshir(miqdor):
     if not isinstance(miqdor, int):
         return "Miqdor butun son bo'lishi kerak"
-    if miqdor < 1:
+    if miqdor < 1 or miqdor > 100:
         return "Miqdor 1-100 oralig'ida bo'lishi kerak"
     return "OK"
 
